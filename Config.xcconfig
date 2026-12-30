@@ -1,0 +1,4 @@
+// Identificador de la app. No hace falta tocarlo.
+BUNDLE_PREFIX = com.cafecontador.k7q2
+
+APP_GROUP_ID = group.$(BUNDLE_PREFIX).CafeContador

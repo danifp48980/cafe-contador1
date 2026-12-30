@@ -1,0 +1,33 @@
+name: Compilar IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: |
+          xcodebuild -project CafeContador.xcodeproj -target CafeContador -configuration Release \
+            -sdk iphoneos SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO build
+      - name: Empaquetar
+        run: |
+          APP=build/Release-iphoneos/CafeContador.app
+          GROUP="group.$(awk '$1=="BUNDLE_PREFIX"{print $3}' Config.xcconfig).CafeContador"
+          # Firma provisional para que el instalador vea qué App Group necesita cada parte.
+          for part in Widget:"$APP/PlugIns/CafeWidget.appex" App:"$APP"; do
+            sed "s/\$(APP_GROUP_ID)/$GROUP/" "Support/${part%%:*}.entitlements" > ent.plist
+            codesign --force --sign - --entitlements ent.plist "${part#*:}"
+          done
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry CafeContador.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CafeContador-ipa
+          path: CafeContador.ipa
