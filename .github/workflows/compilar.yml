@@ -24,6 +24,10 @@ jobs:
             sed "s/\$(APP_GROUP_ID)/$GROUP/" "Support/${part%%:*}.entitlements" > ent.plist
             codesign --force --sign - --entitlements ent.plist "${part#*:}"
           done
+          for bin in "$APP" "$APP/PlugIns/CafeWidget.appex"; do
+            echo "Permisos de $bin:"
+            codesign -d --entitlements - --xml "$bin" 2>/dev/null | grep "$GROUP"
+          done
           mkdir Payload
           cp -R "$APP" Payload/
           zip -qry CafeContador.ipa Payload
