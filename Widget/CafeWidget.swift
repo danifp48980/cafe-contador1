@@ -100,6 +100,7 @@ struct CafeWidgetView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Sumar un café. Hoy llevas \(entry.count)")
+        .widgetURL(URL(string: "cafecontador://sumar"))
         .containerBackground(.fill.tertiary, for: .widget)
     }
 }

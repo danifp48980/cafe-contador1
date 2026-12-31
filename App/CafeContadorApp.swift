@@ -19,6 +19,9 @@ struct CafeContadorApp: App {
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { model.reload() }
             }
+            .onOpenURL { url in
+                if url.host() == "sumar" { model.add() }
+            }
             .alert("No se pudo guardar", isPresented: $model.saveFailed) {}
         }
     }

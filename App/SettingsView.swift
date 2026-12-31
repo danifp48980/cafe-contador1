@@ -22,6 +22,9 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Precio")
+            .safeAreaInset(edge: .bottom) {
+                Text("Versión 1.1").font(.footnote).foregroundStyle(.secondary).padding(.bottom, 8)
+            }
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
